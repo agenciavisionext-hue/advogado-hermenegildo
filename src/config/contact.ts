@@ -5,7 +5,8 @@
  * - Estabelecimento: Advocacia Dr. Hermenegildo L. da Silva
  * - Endereço: Av. Calama, 1996 - São João Bosco, Porto Velho - RO, 76803-746
  * - Telefone Comercial: (69) 99275-1999
- * - WhatsApp Oficial: +55 (69) 99375-4699 (5569993754699)
+ * - WhatsApp Oficial: +55 (69) 99275-1999 (5569992751999)
+ * - Email: Hldasilva39@hotmail.com
  * - Horário: Segunda a Sexta: 08:00 às 17:00
  */
 
@@ -60,8 +61,8 @@ export const CONTACT_CONFIG: ContactConfig = {
   cep: '76803-746',
   phone: '(69) 99275-1999',
   phoneRaw: '+5569992751999',
-  whatsappNumber: '5569993754699',
-  whatsappDisplay: '(69) 99375-4699',
+  whatsappNumber: '5569992751999',
+  whatsappDisplay: '(69) 99275-1999',
   defaultWhatsAppMessage: 'Olá, vim pelo site da HL Advocacia e gostaria de informações sobre atendimento.',
   whatsappMessages: {
     hero: 'Olá, vim pelo site da HL Advocacia e gostaria de agendar uma consulta jurídica.',
@@ -72,7 +73,7 @@ export const CONTACT_CONFIG: ContactConfig = {
     outras: 'Olá, gostaria de avaliar a viabilidade de uma demanda jurídica com o Dr. Hermenegildo.',
     footer: 'Olá, gostaria de informações sobre o atendimento presencial na HL Advocacia.',
   },
-  email: 'contato@hl-advocacia.com.br',
+  email: 'Hldasilva39@hotmail.com',
   businessHours: 'Segunda a Sexta-feira: 08:00 às 17:00',
   // URL Oficial do Google Maps da Advocacia Dr. Hermenegildo L. da Silva
   googleMapsUrl: 'https://www.google.com/maps/place/Advocacia+Dr.+Hermenegildo+L.+da+Silva/@-8.7514322,-63.8975853,17z/data=!3m1!4b1!4m6!3m5!1s0x92325ccdb9f71d59:0xc1864060c9a6203e!8m2!3d-8.7514322!4d-63.8975853!16s%2Fg%2F11b6hsq2h7',
