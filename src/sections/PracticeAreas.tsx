@@ -54,7 +54,12 @@ export const PracticeAreas: React.FC = () => {
               <div className="practice-items-wrapper">
                 <h4 className="practice-items-title">Principais Atuações:</h4>
                 <ul className="practice-items-list">
-                  {area.items.map((item, idx) => (\n                    <li key={idx}>\n                      <Check size={14} className="practice-check-icon" />\n                      <span>{item}</span>\n                    </li>\n                  ))}
+                  {area.items.map((item, idx) => (
+                    <li key={idx}>
+                      <Check size={14} className="practice-check-icon" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 

@@ -4,4 +4,190 @@ import { CONTACT_CONFIG, getWhatsAppUrl } from '../config/contact';
 import './ContactSection.css';
 
 export const ContactSection: React.FC = () => {
-  const [formState, setFormState] = useState({\n    nome: '',\n    telefone: '',\n    assunto: 'Direito Cível',\n    mensagem: '',\n  });\n  const [formSubmitted, setFormSubmitted] = useState(false);\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    // Prepara mensagem para redirecionar diretamente para o WhatsApp do escritório\n    const message = `Olá, meu nome é ${formState.nome}. Gostaria de informações sobre atendimento jurídico na área de ${formState.assunto}.\\n\\nMensagem: ${formState.mensagem}`;\n    const url = getWhatsAppUrl(message);\n    window.open(url, '_blank', 'noopener,noreferrer');\n    setFormSubmitted(true);\n  };\n\n  return (\n    <section id=\"contato\" className=\"section contact-section\">\n      <div className=\"container\">\n        {/* Section Header */}\n        <div className=\"section-header\">\n          <div className=\"section-tag\">\n            <Mail size={14} />\n            <span>Atendimento</span>\n          </div>\n          <h2 className=\"section-title\">\n            Entre em Contato\n          </h2>\n          <p className=\"section-subtitle\">\n            Para esclarecimento de dúvidas sobre demandas jurídicas ou agendamento de atendimento com o Dr. Hermenegildo Lucas, utilize nossos canais oficiais.\n          </p>\n        </div>\n\n        <div className=\"contact-grid\">\n          {/* Left Column: Direct Contact Info */}\n          <div className=\"contact-info-panel\">\n            <h3 className=\"contact-panel-title\">Canais Oficiais de Atendimento</h3>\n            <p className=\"contact-panel-desc\">\n              Nosso atendimento preza pelo acolhimento com discrição, ética e respeito ao sigilo das informações prestadas.\n            </p>\n\n            <div className=\"contact-cards-list\">\n              <a\n                href={getWhatsAppUrl()}\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n                className=\"contact-card-link\"\n              >\n                <div className=\"contact-card-icon whatsapp-bg\">\n                  <MessageCircle size={22} />\n                </div>\n                <div>\n                  <span className=\"contact-card-label\">WhatsApp Oficial</span>\n                  <strong className=\"contact-card-val\">{CONTACT_CONFIG.whatsappDisplay}</strong>\n                  <span className=\"contact-card-sub\">Atendimento rápido em horário comercial</span>\n                </div>\n              </a>\n\n              <div className=\"contact-card-static\">\n                <div className=\"contact-card-icon\">\n                  <Clock size={22} />\n                </div>\n                <div>\n                  <span className=\"contact-card-label\">Horário de Atendimento</span>\n                  <strong className=\"contact-card-val\">{CONTACT_CONFIG.businessHours}</strong>\n                  <span className=\"contact-card-sub\">Atendimento presencial sob agendamento</span>\n                </div>\n              </div>\n\n              <div className=\"contact-card-static\">\n                <div className=\"contact-card-icon\">\n                  <MapPin size={22} />\n                </div>\n                <div>\n                  <span className=\"contact-card-label\">Localização</span>\n                  <strong className=\"contact-card-val\">{CONTACT_CONFIG.fullLocation}</strong>\n                  <span className=\"contact-card-sub\">{CONTACT_CONFIG.addressLine1}</span>\n                </div>\n              </div>\n\n              <div className=\"contact-card-static\">\n                <div className=\"contact-card-icon\">\n                  <Mail size={22} />\n                </div>\n                <div>\n                  <span className=\"contact-card-label\">E-mail Institucional</span>\n                  <strong className=\"contact-card-val\">{CONTACT_CONFIG.email}</strong>\n                  <span className=\"contact-card-sub\">Para envio de documentos e expedientes</span>\n                </div>\n              </div>\n            </div>\n\n            <div className=\"contact-oab-assurance\">\n              <ShieldCheck size={20} className=\"text-gold\" />\n              <span>HL Advocacia • {CONTACT_CONFIG.lawyerName} ({CONTACT_CONFIG.oabNumber})</span>\n            </div>\n          </div>\n\n          {/* Right Column: Direct Message Form */}\n          <div className=\"contact-form-panel card-law\">\n            <h3 className=\"form-title\">Envie uma Mensagem</h3>\n            <p className=\"form-desc\">\n              Preencha os campos abaixo para direcionar sua solicitação diretamente ao WhatsApp do escritório.\n            </p>\n\n            {formSubmitted ? (\n              <div className=\"form-success-box\">\n                <CheckCircle2 size={36} className=\"text-gold\" />\n                <h4>Solicitação Encaminhada</h4>\n                <p>Você foi direcionado ao nosso canal de atendimento via WhatsApp. Responderemos com brevidade.</p>\n                <button\n                  type=\"button\"\n                  className=\"btn btn-outline btn-sm\"\n                  onClick={() => setFormSubmitted(false)}\n                >\n                  Enviar outra mensagem\n                </button>\n              </div>\n            ) : (\n              <form onSubmit={handleSubmit} className=\"contact-form\">\n                <div className=\"form-group\">\n                  <label htmlFor=\"nome\">Nome Completo</label>\n                  <input\n                    type=\"text\"\n                    id=\"nome\"\n                    required\n                    placeholder=\"Seu nome completo\"\n                    value={formState.nome}\n                    onChange={(e) => setFormState({ ...formState, nome: e.target.value })}\n                  />\n                </div>\n\n                <div className=\"form-group\">\n                  <label htmlFor=\"telefone\">Telefone / WhatsApp</label>\n                  <input\n                    type=\"tel\"\n                    id=\"telefone\"\n                    required\n                    placeholder=\"(69) 99999-9999\"\n                    value={formState.telefone}\n                    onChange={(e) => setFormState({ ...formState, telefone: e.target.value })}\n                  />\n                </div>\n\n                <div className=\"form-group\">\n                  <label htmlFor=\"assunto\">Área Jurídica de Interesse</label>\n                  <select\n                    id=\"assunto\"\n                    value={formState.assunto}\n                    onChange={(e) => setFormState({ ...formState, assunto: e.target.value })}\n                  >\n                    <option value=\"Direito Cível\">Direito Cível</option>\n                    <option value=\"Direito de Família\">Direito de Família e Sucessões</option>\n                    <option value=\"Direito Criminal\">Direito Criminal</option>\n                    <option value=\"Outras Demandas Jurídicas\">Outras Demandas Jurídicas</option>\n                  </select>\n                </div>\n\n                <div className=\"form-group\">\n                  <label htmlFor=\"mensagem\">Breve Resumo da Demanda</label>\n                  <textarea\n                    id=\"mensagem\"\n                    rows={4}\n                    required\n                    placeholder=\"Descreva resumidamente sua dúvida ou necessidade de atendimento...\"\n                    value={formState.mensagem}\n                    onChange={(e) => setFormState({ ...formState, mensagem: e.target.value })}\n                  />\n                </div>\n\n                <button type=\"submit\" className=\"btn btn-whatsapp form-submit-btn\">\n                  <Send size={18} />\n                  <span>Enviar pelo WhatsApp</span>\n                </button>\n\n                <p className=\"form-privacy-note\">\n                  Seus dados são tratados com estrito sigilo profissional e utilizados exclusivamente para o retorno do atendimento.\n                </p>\n              </form>\n            )}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n};\n
+  const [formState, setFormState] = useState({
+    nome: '',
+    telefone: '',
+    assunto: 'Direito Cível',
+    mensagem: '',
+  });
+  const [formSubmitted, setFormSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Prepara mensagem para redirecionar diretamente para o WhatsApp do escritório
+    const message = `Olá, meu nome é ${formState.nome}. Gostaria de informações sobre atendimento jurídico na área de ${formState.assunto}.\n\nMensagem: ${formState.mensagem}`;
+    const url = getWhatsAppUrl(message);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setFormSubmitted(true);
+  };
+
+  return (
+    <section id="contato" className="section contact-section">
+      <div className="container">
+        {/* Section Header */}
+        <div className="section-header">
+          <div className="section-tag">
+            <Mail size={14} />
+            <span>Atendimento</span>
+          </div>
+          <h2 className="section-title">
+            Entre em Contato
+          </h2>
+          <p className="section-subtitle">
+            Para esclarecimento de dúvidas sobre demandas jurídicas ou agendamento de atendimento com o Dr. Hermenegildo Lucas, utilize nossos canais oficiais.
+          </p>
+        </div>
+
+        <div className="contact-grid">
+          {/* Left Column: Direct Contact Info */}
+          <div className="contact-info-panel">
+            <h3 className="contact-panel-title">Canais Oficiais de Atendimento</h3>
+            <p className="contact-panel-desc">
+              Nosso atendimento preza pelo acolhimento com discrição, ética e respeito ao sigilo das informações prestadas.
+            </p>
+
+            <div className="contact-cards-list">
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-card-link"
+              >
+                <div className="contact-card-icon whatsapp-bg">
+                  <MessageCircle size={22} />
+                </div>
+                <div>
+                  <span className="contact-card-label">WhatsApp Oficial</span>
+                  <strong className="contact-card-val">{CONTACT_CONFIG.whatsappDisplay}</strong>
+                  <span className="contact-card-sub">Atendimento rápido em horário comercial</span>
+                </div>
+              </a>
+
+              <div className="contact-card-static">
+                <div className="contact-card-icon">
+                  <Clock size={22} />
+                </div>
+                <div>
+                  <span className="contact-card-label">Horário de Atendimento</span>
+                  <strong className="contact-card-val">{CONTACT_CONFIG.businessHours}</strong>
+                  <span className="contact-card-sub">Atendimento presencial sob agendamento</span>
+                </div>
+              </div>
+
+              <div className="contact-card-static">
+                <div className="contact-card-icon">
+                  <MapPin size={22} />
+                </div>
+                <div>
+                  <span className="contact-card-label">Localização</span>
+                  <strong className="contact-card-val">{CONTACT_CONFIG.fullLocation}</strong>
+                  <span className="contact-card-sub">{CONTACT_CONFIG.addressLine1}</span>
+                </div>
+              </div>
+
+              <div className="contact-card-static">
+                <div className="contact-card-icon">
+                  <Mail size={22} />
+                </div>
+                <div>
+                  <span className="contact-card-label">E-mail Institucional</span>
+                  <strong className="contact-card-val">{CONTACT_CONFIG.email}</strong>
+                  <span className="contact-card-sub">Para envio de documentos e expedientes</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-oab-assurance">
+              <ShieldCheck size={20} className="text-gold" />
+              <span>HL Advocacia • {CONTACT_CONFIG.lawyerName} ({CONTACT_CONFIG.oabNumber})</span>
+            </div>
+          </div>
+
+          {/* Right Column: Direct Message Form */}
+          <div className="contact-form-panel card-law">
+            <h3 className="form-title">Envie uma Mensagem</h3>
+            <p className="form-desc">
+              Preencha os campos abaixo para direcionar sua solicitação diretamente ao WhatsApp do escritório.
+            </p>
+
+            {formSubmitted ? (
+              <div className="form-success-box">
+                <CheckCircle2 size={36} className="text-gold" />
+                <h4>Solicitação Encaminhada</h4>
+                <p>Você foi direcionado ao nosso canal de atendimento via WhatsApp. Responderemos com brevidade.</p>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setFormSubmitted(false)}
+                >
+                  Enviar outra mensagem
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="contact-form">
+                <div className="form-group">
+                  <label htmlFor="nome">Nome Completo</label>
+                  <input
+                    type="text"
+                    id="nome"
+                    required
+                    placeholder="Seu nome completo"
+                    value={formState.nome}
+                    onChange={(e) => setFormState({ ...formState, nome: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="telefone">Telefone / WhatsApp</label>
+                  <input
+                    type="tel"
+                    id="telefone"
+                    required
+                    placeholder="(69) 99999-9999"
+                    value={formState.telefone}
+                    onChange={(e) => setFormState({ ...formState, telefone: e.target.value })}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="assunto">Área Jurídica de Interesse</label>
+                  <select
+                    id="assunto"
+                    value={formState.assunto}
+                    onChange={(e) => setFormState({ ...formState, assunto: e.target.value })}
+                  >
+                    <option value="Direito Cível">Direito Cível</option>
+                    <option value="Direito de Família">Direito de Família e Sucessões</option>
+                    <option value="Direito Criminal">Direito Criminal</option>
+                    <option value="Outras Demandas Jurídicas">Outras Demandas Jurídicas</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="mensagem">Breve Resumo da Demanda</label>
+                  <textarea
+                    id="mensagem"
+                    rows={4}
+                    required
+                    placeholder="Descreva resumidamente sua dúvida ou necessidade de atendimento..."
+                    value={formState.mensagem}
+                    onChange={(e) => setFormState({ ...formState, mensagem: e.target.value })}
+                  />
+                </div>
+
+                <button type="submit" className="btn btn-whatsapp form-submit-btn">
+                  <Send size={18} />
+                  <span>Enviar pelo WhatsApp</span>
+                </button>
+
+                <p className="form-privacy-note">
+                  Seus dados são tratados com estrito sigilo profissional e utilizados exclusivamente para o retorno do atendimento.
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
