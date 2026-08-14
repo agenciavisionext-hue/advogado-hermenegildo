@@ -1,3 +1,7 @@
+.practice-section {
+  background-color: var(--color-navy-950);
+}
+
 .practice-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -19,8 +23,8 @@
 }
 
 .practice-icon-box {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-md);
   background: rgba(197, 168, 128, 0.08);
   border: 1px solid rgba(197, 168, 128, 0.25);
@@ -34,7 +38,6 @@
 .practice-title {
   font-size: 1.35rem;
   color: var(--color-white);
-  margin: 0;
 }
 
 .practice-short-desc {
@@ -60,10 +63,12 @@
 }
 
 .practice-items-title {
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--color-gold-400);
+  color: var(--color-slate-300);
   margin-bottom: var(--space-3);
 }
 
@@ -76,21 +81,20 @@
 
 .practice-items-list li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2);
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
   color: var(--color-slate-300);
 }
 
 .practice-check-icon {
   color: var(--color-gold-400);
   flex-shrink: 0;
-  margin-top: 3px;
 }
 
 .practice-card-footer {
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(226, 232, 240, 0.06);
+  border-top: 1px solid rgba(226, 232, 240, 0.08);
 }
 
 .practice-cta-link {
@@ -110,38 +114,36 @@
 
 /* Bottom Notice */
 .practice-bottom-notice {
-  display: flex;
-  justify-content: center;
+  margin-top: var(--space-6);
 }
 
 .practice-notice-card {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-850) 100%);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-8);
-  background: var(--color-navy-900);
-  border: 1px solid rgba(197, 168, 128, 0.25);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6) var(--space-8);
-  width: 100%;
-  max-width: 900px;
+  gap: var(--space-6);
 }
 
 .practice-notice-text h4 {
   font-size: 1.125rem;
   color: var(--color-white);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .practice-notice-text p {
   font-size: 0.875rem;
   color: var(--color-slate-400);
-  margin: 0;
+  margin-bottom: 0;
 }
 
 .practice-notice-btn {
   flex-shrink: 0;
   padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 1024px) {
@@ -152,7 +154,6 @@
   .practice-notice-card {
     flex-direction: column;
     text-align: center;
-    gap: var(--space-6);
   }
 
   .practice-notice-btn {
