@@ -1,1 +1,211 @@
-.contact-section {\n  background-color: var(--color-navy-950);\n}\n\n.contact-grid {\n  display: grid;\n  grid-template-columns: 1.05fr 0.95fr;\n  gap: var(--space-12);\n  align-items: start;\n}\n\n/* Info Panel */\n.contact-info-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.contact-panel-title {\n  font-size: 1.5rem;\n  color: var(--color-white);\n  margin-bottom: var(--space-2);\n}\n\n.contact-panel-desc {\n  font-size: 0.9375rem;\n  color: var(--color-slate-400);\n  line-height: 1.6;\n  margin-bottom: var(--space-6);\n}\n\n.contact-cards-list {\n  display: flex;\n  flex-direction: column;\n  gap: var(--space-4);\n  margin-bottom: var(--space-6);\n}\n\n.contact-card-link,\n.contact-card-static {\n  display: flex;\n  align-items: center;\n  gap: var(--space-4);\n  padding: var(--space-4) var(--space-5);\n  background-color: var(--color-navy-900);\n  border: 1px solid rgba(226, 232, 240, 0.08);\n  border-radius: var(--radius-md);\n  transition: all var(--transition-fast);\n}\n\n.contact-card-link:hover {\n  border-color: var(--color-whatsapp);\n  transform: translateY(-2px);\n  background-color: rgba(37, 211, 102, 0.05);\n}\n\n.contact-card-icon {\n  width: 44px;\n  height: 44px;\n  border-radius: var(--radius-sm);\n  background: rgba(197, 168, 128, 0.1);\n  color: var(--color-gold-400);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n}\n\n.contact-card-icon.whatsapp-bg {\n  background-color: rgba(37, 211, 102, 0.15);\n  color: var(--color-whatsapp);\n}\n\n.contact-card-label {\n  display: block;\n  font-size: 0.75rem;\n  text-transform: uppercase;\n  letter-spacing: 1px;\n  color: var(--color-slate-400);\n  margin-bottom: 2px;\n}\n\n.contact-card-val {\n  display: block;\n  font-size: 1rem;\n  color: var(--color-white);\n  font-family: var(--font-sans);\n}\n\n.contact-card-sub {\n  display: block;\n  font-size: 0.75rem;\n  color: var(--color-slate-400);\n}\n\n.contact-oab-assurance {\n  display: flex;\n  align-items: center;\n  gap: var(--space-3);\n  font-size: 0.8125rem;\n  color: var(--color-slate-300);\n  padding: var(--space-3) var(--space-4);\n  background: rgba(197, 168, 128, 0.06);\n  border: 1px solid rgba(197, 168, 128, 0.2);\n  border-radius: var(--radius-sm);\n}\n\n/* Form Panel */\n.contact-form-panel {\n  background: var(--color-navy-900);\n}\n\n.form-title {\n  font-size: 1.35rem;\n  color: var(--color-white);\n  margin-bottom: var(--space-2);\n}\n\n.form-desc {\n  font-size: 0.875rem;\n  color: var(--color-slate-400);\n  margin-bottom: var(--space-6);\n}\n\n.contact-form {\n  display: flex;\n  flex-direction: column;\n  gap: var(--space-4);\n}\n\n.form-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--space-2);\n}\n\n.form-group label {\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--color-slate-200);\n}\n\n.form-group input,\n.form-group select,\n.form-group textarea {\n  width: 100%;\n  padding: 0.75rem 1rem;\n  border-radius: var(--radius-md);\n  background-color: var(--color-navy-950);\n  border: 1px solid rgba(226, 232, 240, 0.15);\n  color: var(--color-white);\n  font-family: var(--font-sans);\n  font-size: 0.875rem;\n  transition: all var(--transition-fast);\n}\n\n.form-group input:focus,\n.form-group select:focus,\n.form-group textarea:focus {\n  border-color: var(--color-gold-400);\n  box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);\n}\n\n.form-group input::placeholder,\n.form-group textarea::placeholder {\n  color: var(--color-slate-500);\n}\n\n.form-group select {\n  cursor: pointer;\n}\n\n.form-submit-btn {\n  width: 100%;\n  padding: 0.875rem;\n  margin-top: var(--space-2);\n}\n\n.form-privacy-note {\n  font-size: 0.75rem;\n  color: var(--color-slate-500);\n  text-align: center;\n  margin-top: var(--space-2);\n  line-height: 1.4;\n}\n\n.form-success-box {\n  text-align: center;\n  padding: var(--space-8) var(--space-4);\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: var(--space-3);\n}\n\n.form-success-box h4 {\n  font-size: 1.25rem;\n  color: var(--color-white);\n}\n\n.form-success-box p {\n  font-size: 0.875rem;\n  color: var(--color-slate-300);\n  max-width: 360px;\n  margin: 0 auto;\n}\n\n@media (max-width: 1024px) {\n  .contact-grid {\n    grid-template-columns: 1fr;\n    gap: var(--space-10);\n  }\n}\n
+.contact-section {
+  background-color: var(--color-navy-950);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  align-items: flex-start;
+}
+
+/* Info Panel */
+.contact-info-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-panel-title {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+}
+
+.contact-panel-desc {
+  font-size: 0.9375rem;
+  color: var(--color-slate-400);
+  margin-bottom: var(--space-8);
+  line-height: 1.6;
+}
+
+.contact-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.contact-card-link,
+.contact-card-static {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-navy-900);
+  border: 1px solid rgba(226, 232, 240, 0.08);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+}
+
+.contact-card-link:hover {
+  border-color: var(--color-gold-400);
+  transform: translateX(4px);
+  background: rgba(13, 26, 45, 0.8);
+}
+
+.contact-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: rgba(197, 168, 128, 0.08);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+  color: var(--color-gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.whatsapp-bg {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.35);
+  color: var(--color-whatsapp);
+}
+
+.contact-card-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-slate-400);
+  margin-bottom: 2px;
+}
+
+.contact-card-val {
+  display: block;
+  font-size: 1.0625rem;
+  color: var(--color-white);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.contact-card-sub {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-slate-400);
+}
+
+.contact-oab-assurance {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-slate-300);
+  padding: var(--space-4) var(--space-5);
+  background: rgba(13, 26, 45, 0.5);
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  border-radius: var(--radius-md);
+}
+
+/* Form Panel */
+.contact-form-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.form-desc {
+  font-size: 0.875rem;
+  color: var(--color-slate-400);
+  margin-bottom: var(--space-6);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-group label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-slate-200);
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-navy-950);
+  border: 1px solid rgba(226, 232, 240, 0.15);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  transition: all var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-gold-400);
+  background-color: var(--color-navy-900);
+}
+
+.form-group select option {
+  background-color: var(--color-navy-950);
+  color: var(--color-white);
+}
+
+.form-submit-btn {
+  width: 100%;
+  padding: 0.875rem;
+  font-size: 1rem;
+  margin-top: var(--space-2);
+}
+
+.form-privacy-note {
+  font-size: 0.75rem;
+  color: var(--color-slate-500);
+  text-align: center;
+  margin-top: var(--space-2);
+}
+
+.form-success-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-10) var(--space-6);
+  gap: var(--space-4);
+}
+
+.form-success-box h4 {
+  font-size: 1.25rem;
+  color: var(--color-white);
+}
+
+.form-success-box p {
+  font-size: 0.875rem;
+  color: var(--color-slate-300);
+  max-width: 380px;
+}
+
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
