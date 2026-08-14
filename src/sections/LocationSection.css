@@ -1,0 +1,206 @@
+.location-section {
+  position: relative;
+}
+
+/* Visual Recognition Cards */
+.location-visual-recognition {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.location-recognition-card {
+  background: var(--color-navy-900);
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-normal);
+}
+
+.location-recognition-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(197, 168, 128, 0.4);
+}
+
+.recognition-image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-navy-950);
+}
+
+.recognition-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform var(--transition-normal);
+}
+
+.location-recognition-card:hover .recognition-img {
+  transform: scale(1.03);
+}
+
+.recognition-info {
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-navy-900);
+}
+
+.recognition-info strong {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.recognition-info span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-slate-400);
+}
+
+/* Location Grid */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+.location-info-card {
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.location-card-title {
+  font-size: 1.5rem;
+  color: var(--color-gold-400);
+  margin-bottom: var(--space-1);
+}
+
+.location-card-lawyer {
+  font-size: 0.875rem;
+  color: var(--color-slate-300);
+  margin-bottom: var(--space-6);
+  font-weight: 500;
+}
+
+.location-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.location-detail-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.location-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(197, 168, 128, 0.1);
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  color: var(--color-gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.location-detail-item strong {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--color-white);
+  margin-bottom: 2px;
+}
+
+.location-detail-item p {
+  font-size: 0.875rem;
+  color: var(--color-slate-300);
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.location-detail-item .text-muted {
+  font-size: 0.8125rem;
+  color: var(--color-slate-400);
+}
+
+.location-actions {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.location-btn-map {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+}
+
+/* Map Frame */
+.location-map-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  min-height: 380px;
+  background-color: var(--color-navy-900);
+}
+
+.location-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: rgba(5, 11, 20, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-gold-500);
+  border-radius: var(--radius-md);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-white);
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-map-frame {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .location-visual-recognition {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .location-info-card {
+    padding: var(--space-6);
+  }
+}

@@ -1,0 +1,99 @@
+.highlights-section {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-16);
+  background-color: var(--color-navy-950);
+  position: relative;
+  z-index: 5;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+}
+
+.highlight-card {
+  background-color: var(--color-navy-900);
+  border: 1px solid rgba(226, 232, 240, 0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.highlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.highlight-card:hover {
+  border-color: rgba(197, 168, 128, 0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.highlight-card:hover::before {
+  opacity: 1;
+}
+
+.highlight-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: rgba(197, 168, 128, 0.08);
+  border: 1px solid rgba(197, 168, 128, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  color: var(--color-gold-400);
+}
+
+.highlight-number {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-gold-400);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.highlight-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: var(--space-3);
+}
+
+.highlight-desc {
+  font-size: 0.875rem;
+  color: var(--color-slate-400);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .highlight-card {
+    padding: var(--space-6);
+  }
+}

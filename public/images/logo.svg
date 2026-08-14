@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfc299" />
+      <stop offset="50%" stop-color="#c5a880" />
+      <stop offset="100%" stop-color="#a68353" />
+    </linearGradient>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142642" />
+      <stop offset="100%" stop-color="#08101e" />
+    </linearGradient>
+  </defs>
+
+  <!-- Monogram Emblem -->
+  <g transform="translate(10, 10)">
+    <rect width="60" height="60" rx="8" fill="url(#boxGrad)" stroke="url(#goldGrad)" stroke-width="1.5" />
+    <rect x="5" y="5" width="50" height="50" rx="5" fill="none" stroke="#c5a880" stroke-width="0.75" opacity="0.4" />
+    <text x="30" y="38" text-anchor="middle" dominant-baseline="central" font-family="'Cinzel', Georgia, serif" font-size="26" font-weight="700" fill="url(#goldGrad)" letter-spacing="1.5">HL</text>
+  </g>
+
+  <!-- Typography -->
+  <g transform="translate(82, 28)">
+    <text x="0" y="8" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="700" fill="#f8fafc" letter-spacing="2">HL ADVOCACIA</text>
+    <text x="1" y="27" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#94a3b8" letter-spacing="2.5">DR. HERMENEGILDO LUCAS • OAB/RO 1497</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="ogBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e1d33" />
+      <stop offset="50%" stop-color="#08101e" />
+      <stop offset="100%" stop-color="#040810" />
+    </linearGradient>
+    <linearGradient id="ogGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfc299" />
+      <stop offset="100%" stop-color="#c5a880" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogBg)" />
+  <rect x="40" y="40" width="1120" height="550" rx="16" fill="none" stroke="url(#ogGold)" stroke-width="2" opacity="0.6" />
+
+  <!-- Monogram -->
+  <g transform="translate(100, 180)">
+    <rect width="100" height="100" rx="16" fill="#142642" stroke="url(#ogGold)" stroke-width="2" />
+    <text x="50" y="62" text-anchor="middle" dominant-baseline="central" font-family="'Cinzel', Georgia, serif" font-size="44" font-weight="700" fill="url(#ogGold)">HL</text>
+  </g>
+
+  <!-- Titles -->
+  <text x="230" y="225" font-family="'Cinzel', Georgia, serif" font-size="52" font-weight="700" fill="#f8fafc" letter-spacing="3">HL ADVOCACIA</text>
+  <text x="230" y="265" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="22" font-weight="600" fill="url(#ogGold)" letter-spacing="4">DR. HERMENEGILDO LUCAS DA SILVA • OAB/RO 1497</text>
+
+  <!-- Tagline -->
+  <text x="100" y="380" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="30" font-weight="400" fill="#cbd5e1">Mais de 20 anos de experiência e compromisso na atuação jurídica.</text>
+
+  <!-- Practice tags -->
+  <text x="100" y="460" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="500" fill="#94a3b8">Direito Cível • Direito de Família • Direito Criminal • Porto Velho / RO</text>
+</svg>

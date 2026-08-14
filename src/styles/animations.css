@@ -1,0 +1,73 @@
+/* Keyframes and Animations */
+
+@keyframes ondas {
+  0% {
+    box-shadow: 0 0 0 0 rgba(48, 191, 57, 0.6), 0 4px 16px rgba(48, 191, 57, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(48, 191, 57, 0), 0 4px 16px rgba(48, 191, 57, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(48, 191, 57, 0), 0 4px 16px rgba(48, 191, 57, 0.35);
+  }
+}
+
+@keyframes agitar-rotacao {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 4px 16px rgba(37, 211, 102, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 4px 16px rgba(37, 211, 102, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 4px 16px rgba(37, 211, 102, 0.35);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ondas {
+  animation: ondas 2s infinite;
+}
+
+.animate-agitar {
+  animation: agitar-rotacao 1.2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
