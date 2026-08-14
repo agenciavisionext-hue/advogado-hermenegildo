@@ -1,25 +1,23 @@
 import React from 'react';
+import { MessageCircle } from 'lucide-react';
 import { getWhatsAppUrl } from '../config/contact';
 import './WhatsAppFloatingButton.css';
 
 export const WhatsAppFloatingButton: React.FC = () => {
-  const whatsappUrl = getWhatsAppUrl('Olá, vim pelo site da HL Advocacia e gostaria de informações sobre atendimento.');
-
   return (
     <a
-      href={whatsappUrl}
+      href={getWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-floating-btn"
-      aria-label="Atendimento via WhatsApp com a HL Advocacia"
+      aria-label="Conversar com advogado pelo WhatsApp"
+      title="Fale diretamente com o Dr. Hermenegildo pelo WhatsApp"
     >
-      <img
-        src="https://app.smartarget.online/assets/appsIcons/whatsapp.svg"
-        alt="WhatsApp"
-        className="whatsapp-floating-img"
-        width={40}
-        height={40}
-      />
+      <div className="whatsapp-pulse-ring" aria-hidden="true" />
+      <div className="whatsapp-icon-inner">
+        <MessageCircle size={28} className="whatsapp-svg" />
+      </div>
+      <span className="whatsapp-tooltip">Atendimento Online</span>
     </a>
   );
 };

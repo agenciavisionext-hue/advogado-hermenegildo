@@ -38,7 +38,8 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const HIGHLIGHTS: HighlightItem[] = [
-  {\n    number: '+20 Anos',
+  {
+    number: '+20 Anos',
     title: 'Solidez e Experiência',
     description: 'Trajetória contínua e respeitada na advocacia rondoniense com rigor técnico e comprometimento.',
     icon: 'award',

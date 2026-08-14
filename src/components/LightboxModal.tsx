@@ -1,114 +1,78 @@
-import React, { useEffect, useCallback } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { GalleryItem } from '../config/siteData';
+import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
 import './LightboxModal.css';
 
-interface LightboxModalProps {
-  items: GalleryItem[];
-  currentIndex: number;
+export interface LightboxProps {
   isOpen: boolean;
+  src: string;
+  alt: string;
+  title: string;
+  subtitle?: string;
   onClose: () => void;
-  onNavigate: (index: number) => void;
 }
 
-export const LightboxModal: React.FC<LightboxModalProps> = ({
-  items,
-  currentIndex,
+export const LightboxModal: React.FC<LightboxProps> = ({
   isOpen,
+  src,
+  alt,
+  title,
+  subtitle,
   onClose,
-  onNavigate,
 }) => {
-  const currentItem = items[currentIndex];
-
-  const handlePrev = useCallback(() => {
-    const prevIndex = (currentIndex - 1 + items.length) % items.length;
-    onNavigate(prevIndex);
-  }, [currentIndex, items.length, onNavigate]);
-
-  const handleNext = useCallback(() => {
-    const nextIndex = (currentIndex + 1) % items.length;
-    onNavigate(nextIndex);
-  }, [currentIndex, items.length, onNavigate]);
-
   useEffect(() => {
-    if (!isOpen) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
-      } else if (e.key === 'ArrowLeft') {
-        handlePrev();
-      } else if (e.key === 'ArrowRight') {
-        handleNext();
       }
     };
 
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
 
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, handlePrev, handleNext, onClose]);
+  }, [isOpen, onClose]);
 
-  if (!isOpen || !currentItem) return null;
+  if (!isOpen) return null;
 
   return (
     <div
-      className="lightbox-overlay"
+      className="lightbox-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Visualizador de imagem"
+      aria-labelledby="lightbox-title"
     >
-      <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-        {/* Close Button */}
+      <div
+        className="lightbox-container"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
-          className="lightbox-btn lightbox-close"
+          className="lightbox-close-btn"
           onClick={onClose}
-          aria-label="Fechar visualizador"
+          aria-label="Fechar visualização da imagem"
         >
           <X size={24} />
         </button>
 
-        {/* Previous Button */}
-        <button
-          type="button"
-          className="lightbox-btn lightbox-prev"
-          onClick={handlePrev}
-          aria-label="Imagem anterior"
-        >
-          <ChevronLeft size={28} />
-        </button>
-
-        {/* Next Button */}
-        <button
-          type="button"
-          className="lightbox-btn lightbox-next"
-          onClick={handleNext}
-          aria-label="Próxima imagem"
-        >
-          <ChevronRight size={28} />
-        </button>
-
-        {/* Main Image */}
         <div className="lightbox-image-wrapper">
           <img
-            src={currentItem.src}
-            alt={currentItem.alt}
-            className="lightbox-image"
+            src={src}
+            alt={alt}
+            className="lightbox-img"
           />
         </div>
 
-        {/* Caption */}
         <div className="lightbox-caption">
-          <h3 className="lightbox-title">{currentItem.title}</h3>
-          <p className="lightbox-subtitle">{currentItem.subtitle}</p>
-          <span className="lightbox-counter">
-            {currentIndex + 1} de {items.length}
-          </span>
+          <h3 id="lightbox-title" className="lightbox-title">{title}</h3>
+          {subtitle && <p className="lightbox-subtitle">{subtitle}</p>}
         </div>
       </div>
     </div>
