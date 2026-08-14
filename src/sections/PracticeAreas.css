@@ -1,0 +1,149 @@
+.practice-section {
+  background-color: var(--color-navy-950);
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8);
+  margin-bottom: var(--space-12);
+}
+
+.practice-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.practice-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.practice-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(197, 168, 128, 0.08);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold-400);
+  flex-shrink: 0;
+}
+
+.practice-title {
+  font-size: 1.35rem;
+  color: var(--color-white);
+}
+
+.practice-short-desc {
+  font-size: 0.9375rem;
+  color: var(--color-gold-300);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+  line-height: 1.5;
+}
+
+.practice-full-desc {
+  font-size: 0.875rem;
+  color: var(--color-slate-400);
+  margin-bottom: var(--space-6);
+  line-height: 1.6;
+}
+
+.practice-items-wrapper {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(226, 232, 240, 0.06);
+  margin-bottom: var(--space-6);
+}
+
+.practice-items-title {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-slate-300);
+  margin-bottom: var(--space-3);
+}
+
+.practice-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.practice-items-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.84375rem;
+  color: var(--color-slate-300);
+}
+
+.practice-check-icon {
+  color: var(--color-gold-400);
+  flex-shrink: 0;
+}
+
+.practice-card-footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(226, 232, 240, 0.08);
+}
+
+.practice-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gold-400);
+  transition: all var(--transition-fast);
+}
+
+.practice-cta-link:hover {
+  color: var(--color-gold-300);
+  gap: var(--space-3);
+}
+
+/* Bottom Notice */
+.practice-bottom-notice {
+  margin-top: var(--space-6);
+}
+
+.practice-notice-card {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-850) 100%);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.practice-notice-text h4 {
+  font-size: 1.125rem;
+  color: var(--color-white);
+  margin-bottom: var(--space-1);
+}
+
+.practice-notice-text p {
+  font-size: 0.875rem;
+  color: var(--color-slate-400);
+  margin-bottom: 0;
+}
+
+.practice-notice-btn {
+  flex-shrink: 0;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1024px) {\n  .practice-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .practice-notice-card {\n    flex-direction: column;\n    text-align: center;\n  }\n\n  .practice-notice-btn {\n    width: 100%;\n  }\n}\n
