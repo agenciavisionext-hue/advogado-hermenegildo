@@ -16,7 +16,8 @@
 | **Número da OAB** | OAB/RO 1497 | OAB/RO / Fachada do Escritório |
 | **Endereço Completo** | Av. Calama, 1996 - São João Bosco, Porto Velho - RO, CEP: 76803-746 | Perfil Oficial Google Maps |
 | **Telefone Comercial** | (69) 99275-1999 | Perfil Oficial Google Maps |
-| **WhatsApp Oficial** | +55 69 99375-4699 (`5569993754699`) | Fornecido pelo cliente |
+| **WhatsApp Oficial** | +55 69 99275-1999 (`5569992751999`) | Fornecido pelo cliente |
+| **Email Oficial** | Hldasilva39@hotmail.com | Fornecido pelo cliente |
 | **Horário de Atendimento** | Segunda a Sexta-feira: 08:00 às 17:00 | Perfil Oficial Google Maps |
 | **Coordenadas Geográficas** | Latitude: -8.7514322, Longitude: -63.8975853 | Google Maps |
 | **Tempo de Experiência** | Mais de 20 anos de atuação contínua na advocacia | Histórico processual e profissional |
