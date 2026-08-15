@@ -182,6 +182,11 @@
 }
 
 @media (max-width: 640px) {
+  .footer {
+    padding-top: var(--space-12);
+    padding-bottom: calc(var(--space-8) + 60px); /* Extra space for WhatsApp floating button */
+  }
+
   .footer-top {
     grid-template-columns: 1fr;
     gap: var(--space-8);
@@ -189,5 +194,17 @@
 
   .footer-whatsapp-cta {
     width: 100%;
+  }
+
+  .footer-title {
+    font-size: 1.15rem;
+  }
+
+  .footer-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .footer-oab-badge {
+    font-size: 0.75rem;
   }
 }

@@ -16,6 +16,8 @@ html {
   scroll-padding-top: calc(var(--header-height) + 16px);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -24,9 +26,17 @@ body {
   color: var(--color-slate-200);
   line-height: 1.6;
   overflow-x: hidden;
+  max-width: 100vw;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: calc(var(--header-height-mobile) + 12px);
+  }
 }
 
 /* Typography Defaults */
@@ -249,8 +259,7 @@ textarea:focus-visible {
     padding-right: var(--space-4);
   }
   
-  .btn {
+  .btn-block-mobile {
     width: 100%;
-    padding: 0.8125rem 1.25rem;
   }
 }

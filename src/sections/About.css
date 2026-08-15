@@ -173,11 +173,36 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .about-visuals {
+    max-width: 320px;
+    padding-bottom: 0;
+  }
+
+  .about-img-main-wrapper {
+    max-width: 100%;
+  }
+
   .about-img-secondary-wrapper {
-    position: static;
+    position: relative;
+    right: auto;
+    bottom: auto;
     margin-top: var(--space-4);
     width: 100%;
     max-width: 320px;
+  }
+
+  .about-experience-tag {
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+  }
+
+  .about-tag-years {
+    font-size: 1.15rem;
+  }
+
+  .about-tag-text {
+    font-size: 0.625rem;
   }
 }

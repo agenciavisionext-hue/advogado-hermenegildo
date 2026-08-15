@@ -3,7 +3,7 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: calc(var(--header-height) + var(--space-12));
+  padding-top: calc(var(--header-height) + var(--space-8));
   padding-bottom: var(--space-16);
   background: radial-gradient(circle at 80% 20%, rgba(25, 51, 84, 0.45) 0%, rgba(5, 11, 20, 0.98) 70%);
   overflow: hidden;
@@ -13,8 +13,9 @@
   position: absolute;
   top: -10%;
   right: -5%;
-  width: 600px;
-  height: 600px;
+  width: 500px;
+  height: 500px;
+  max-width: 90vw;
   background: radial-gradient(circle, rgba(197, 168, 128, 0.12) 0%, rgba(5, 11, 20, 0) 70%);
   filter: blur(60px);
   pointer-events: none;
@@ -27,13 +28,14 @@
   align-items: center;
   position: relative;
   z-index: 2;
+  width: 100%;
 }
 
 /* Content */
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 .hero-badge {
@@ -57,10 +59,11 @@
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.2;
   color: var(--color-white);
+  word-wrap: break-word;
 }
 
 .text-gold-gradient {
@@ -145,6 +148,7 @@
   justify-content: center;
   align-items: center;
   position: relative;
+  width: 100%;
 }
 
 .hero-composition {
@@ -160,6 +164,7 @@
   padding: 8px;
   background: linear-gradient(145deg, rgba(197, 168, 128, 0.35) 0%, rgba(8, 16, 30, 0.85) 100%);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--shadow-gold);
+  width: 100%;
 }
 
 .hero-image-wrapper.primary-wrapper {
@@ -188,42 +193,43 @@
 
 .hero-main-caption {
   position: absolute;
-  bottom: 18px;
-  left: 20px;
-  width: auto;
-  max-width: calc(100% - 90px);
-  background: rgba(5, 11, 20, 0.92);
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(5, 11, 20, 0.94);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(197, 168, 128, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(197, 168, 128, 0.35);
   border-radius: var(--radius-md);
-  padding: 10px 16px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   z-index: 2;
 }
 
 .hero-lawyer-name {
   font-family: var(--font-serif);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-gold-400);
-  white-space: nowrap;
   letter-spacing: 0.5px;
+  line-height: 1.2;
 }
 
 .hero-lawyer-oab {
   font-size: 0.75rem;
   color: var(--color-slate-300);
   font-weight: 500;
-  white-space: nowrap;
+  line-height: 1.2;
+  margin-top: 2px;
 }
 
 /* Secondary Floating Card */
 .hero-companion-card {
   position: absolute;
   bottom: -28px;
-  right: -60px;
+  right: -50px;
   width: 195px;
   background: var(--color-navy-900);
   border: 2px solid var(--color-gold-500);
@@ -290,60 +296,101 @@
   }
 
   .hero-visual {
-    order: -1;
     max-width: 380px;
     margin: 0 auto;
   }
 
   .hero-companion-card {
-    right: -15px;
+    right: -10px;
     bottom: -20px;
     width: 170px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .hero-section {
-    padding-top: calc(var(--header-height) + var(--space-6));
-    padding-bottom: var(--space-10);
+    padding-top: calc(var(--header-height-mobile) + var(--space-6));
+    padding-bottom: var(--space-12);
+    min-height: auto;
   }
 
-  .hero-composition {
-    max-width: 320px;
+  .hero-content {
+    gap: var(--space-4);
   }
 
-  .hero-image-wrapper.primary-wrapper {
-    aspect-ratio: 3 / 4;
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-3);
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
   }
 
   .hero-trust-bar {
     flex-direction: column;
-    gap: var(--space-4);
-    align-items: center;
+    gap: var(--space-3);
+    align-items: flex-start;
+    text-align: left;
+    background: rgba(8, 16, 30, 0.6);
+    border: 1px solid rgba(226, 232, 240, 0.08);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
   }
 
   .trust-divider {
     display: none;
   }
+}
+
+@media (max-width: 640px) {
+  .hero-composition {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .hero-main-caption {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 8px 12px;
+  }
+
+  .hero-lawyer-name {
+    font-size: 0.9375rem;
+  }
+
+  .hero-lawyer-oab {
+    font-size: 0.6875rem;
+  }
 
   .hero-companion-card {
-    position: static;
-    margin-top: var(--space-4);
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: var(--space-3) auto 0 auto;
     width: 100%;
-    max-width: 320px;
+    max-width: 300px;
     display: flex;
     align-items: center;
     border-radius: var(--radius-md);
   }
 
   .hero-companion-image-wrapper {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     flex-shrink: 0;
   }
 
   .hero-companion-badge {
-    padding: 10px 14px;
-    font-size: 0.75rem;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+    background: transparent;
   }
 }

@@ -84,6 +84,7 @@
   font-size: 1rem;
   color: var(--color-white);
   font-family: var(--font-sans);
+  word-break: break-word;
 }
 
 .contact-card-sub {
@@ -102,6 +103,7 @@
   background: rgba(197, 168, 128, 0.06);
   border: 1px solid rgba(197, 168, 128, 0.2);
   border-radius: var(--radius-sm);
+  line-height: 1.4;
 }
 
 /* Form Panel */
@@ -208,5 +210,16 @@
   .contact-grid {
     grid-template-columns: 1fr;
     gap: var(--space-10);
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-card-link,
+  .contact-card-static {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .contact-card-val {
+    font-size: 0.875rem;
   }
 }
