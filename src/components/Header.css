@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   transition: all var(--transition-normal);
-  background-color: rgba(5, 11, 20, 0.82);
+  background-color: rgba(5, 11, 20, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(226, 232, 240, 0.05);
@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-4);
   width: 100%;
 }
 
@@ -35,8 +35,7 @@
   align-items: center;
   gap: var(--space-3);
   text-decoration: none;
-  min-width: 0;
-  flex-shrink: 1;
+  flex: 0 0 auto;
 }
 
 .brand-emblem {
@@ -63,7 +62,6 @@
 .brand-text {
   display: flex;
   flex-direction: column;
-  min-width: 0;
 }
 
 .brand-title {
@@ -86,7 +84,7 @@
   white-space: nowrap;
 }
 
-/* Navigation */
+/* Desktop Navigation */
 .header-nav {
   display: block;
 }
@@ -159,21 +157,35 @@
 .mobile-toggle {
   display: none;
   color: var(--color-gold-400);
-  padding: var(--space-2);
+  padding: 0;
   border-radius: var(--radius-sm);
-  background: rgba(197, 168, 128, 0.08);
-  border: 1px solid rgba(197, 168, 128, 0.25);
+  background: rgba(197, 168, 128, 0.1);
+  border: 1px solid rgba(197, 168, 128, 0.35);
   cursor: pointer;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.mobile-toggle svg {
+  stroke: var(--color-gold-400);
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .mobile-toggle:hover {
-  background: rgba(197, 168, 128, 0.2);
-  color: var(--color-white);
+  background: rgba(197, 168, 128, 0.25);
+  border-color: var(--color-gold-400);
+}
+
+.mobile-toggle:hover svg {
+  stroke: var(--color-white);
 }
 
 /* Mobile Drawer */
@@ -264,15 +276,16 @@
 /* Breakpoints */
 @media (max-width: 1024px) {
   .header-nav {
-    display: none;
+    display: none !important;
   }
 
-  .btn-header-cta {
-    display: none;
+  .btn-header-cta,
+  .desktop-only-cta {
+    display: none !important;
   }
 
   .mobile-toggle {
-    display: flex;
+    display: flex !important;
   }
 }
 
@@ -280,6 +293,56 @@
   .header {
     height: var(--header-height-mobile);
     min-height: var(--header-height-mobile);
+  }
+
+  .header-container {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .header-brand {
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 50px);
+  }
+
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .brand-emblem span {
+    font-size: 0.95rem;
+  }
+
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+
+  .brand-lawyer {
+    font-size: 0.5625rem;
+    letter-spacing: 0.4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-toggle {
+    display: flex !important;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
   }
 
   .mobile-drawer {
@@ -290,49 +353,39 @@
     min-height: calc(100vh - var(--header-height-mobile));
     padding: var(--space-6) var(--space-4);
   }
-
-  .brand-emblem {
-    width: 38px;
-    height: 38px;
-  }
-
-  .brand-emblem span {
-    font-size: 1rem;
-  }
-
-  .brand-title {
-    font-size: 1.0625rem;
-    letter-spacing: 0.8px;
-  }
-
-  .brand-lawyer {
-    font-size: 0.625rem;
-    letter-spacing: 0.5px;
-  }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 380px) {
+  .header-container {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+
   .brand-emblem {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
   }
 
   .brand-emblem span {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
   }
 
   .brand-title {
-    font-size: 0.9375rem;
-    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
   }
 
   .brand-lawyer {
-    font-size: 0.5625rem;
+    font-size: 0.5rem;
     letter-spacing: 0.2px;
   }
   
   .mobile-toggle {
-    width: 38px;
-    height: 38px;
+    display: flex !important;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
   }
 }

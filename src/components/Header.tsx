@@ -86,7 +86,7 @@ export const Header: React.FC = () => {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-header-cta"
+            className="btn btn-header-cta desktop-only-cta"
             aria-label="Falar com o escritório pelo WhatsApp"
           >
             <MessageCircle size={17} />
